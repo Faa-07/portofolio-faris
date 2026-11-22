@@ -3106,44 +3106,39 @@ function ContactSection({ palembangTime, onCursorChange }) {
       layout="stacked"
       headerMeta="SIGNAL // DIRECT CHANNEL"
     >
-      <div className="space-y-10 lg:space-y-12">
+      <div className="space-y-8 lg:space-y-10">
         {/* Main 12-Column Architectural Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* LEFT COLUMN (5 cols): Kinetic Headline + Live Signal Telemetry & Magnetic CTA */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 flex flex-col justify-start gap-6 lg:gap-8">
             <div className="space-y-4">
-              {/* Masked Editorial Kinetic Headline Reveal */}
-              <div className="space-y-1">
-                <div className="overflow-hidden">
-                  <motion.h3
-                    initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                    whileInView={{ y: '0%', opacity: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-3xl sm:text-4xl xl:text-[2.85rem] font-extrabold tracking-[-0.035em] text-[#F1EEE8] leading-[1.06]"
-                  >
-                    Have an idea?
-                  </motion.h3>
+              {/* Architectural Kicker & Editorial Kinetic Headline */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-2.5"
+              >
+                <div className="flex items-center gap-2 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#EF233C]">
+                  <span className="w-1.5 h-1.5 bg-[#EF233C]" />
+                  <span>DIRECT TRANSMISSION // INQUIRIES</span>
                 </div>
-                <div className="overflow-hidden">
-                  <motion.div
-                    initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                    whileInView={{ y: '0%', opacity: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-3xl sm:text-4xl xl:text-[2.95rem] font-editorial-serif italic font-normal text-[#EF233C] leading-[1.08]"
-                  >
+
+                <h3 className="text-3xl sm:text-4xl xl:text-[2.75rem] font-extrabold tracking-[-0.035em] text-[#F1EEE8] leading-[1.08]">
+                  Have an idea?{' '}
+                  <span className="font-editorial-serif italic font-normal text-[#EF233C] block sm:inline">
                     Let&apos;s make it happen.
-                  </motion.div>
-                </div>
-              </div>
+                  </span>
+                </h3>
+              </motion.div>
 
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
-                transition={{ duration: 0.55, delay: 0.16 }}
-                className="text-sm sm:text-base text-[#8E8D8A] leading-relaxed max-w-md"
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.55, delay: 0.08 }}
+                className="text-sm sm:text-base text-[#8E8D8A] leading-relaxed max-w-lg"
               >
                 Terbuka untuk kolaborasi proyek web development, desain antarmuka UI/UX, peluang magang, maupun diskusi teknis. Pilih salah satu kanal di samping atau mulai percakapan langsung via email.
               </motion.p>
@@ -3151,10 +3146,10 @@ function ContactSection({ palembangTime, onCursorChange }) {
 
             {/* Live Signal Telemetry & Magnetic Action Card */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.14 }}
             >
               <ContactSignalCard className="p-5 sm:p-6 space-y-4">
                 {/* Status Header with Animated Circular Radar Beacon */}
@@ -3337,7 +3332,7 @@ function ContactSection({ palembangTime, onCursorChange }) {
                       onFocus={() => setHoveredIdx(idx)}
                       initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: true, amount: 0.1 }}
                       transition={{
                         duration: 0.5,
                         delay: idx * 0.07,
