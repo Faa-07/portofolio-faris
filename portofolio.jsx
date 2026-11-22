@@ -2827,17 +2827,6 @@ function ExperienceSection({ onCursorChange }) {
               </p>
 
               <div className="pt-1.5 flex flex-wrap items-center gap-1.5">
-                {item.hasPhotoSlot && (
-                  item.isBlackout ? (
-                    <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-0.5 border border-[#1E2630] bg-[#12161F] text-[#8E8D8A]">
-                      <span className="w-1.5 h-1.5 bg-[#EF233C]/60" /> Sertifikat Pending
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-0.5 border border-[#EF233C]/40 bg-[#EF233C]/10 text-[#EF233C]">
-                      <Award className="w-3 h-3" /> Sertifikat Terverifikasi
-                    </span>
-                  )
-                )}
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
