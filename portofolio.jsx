@@ -2939,8 +2939,12 @@ function MagneticActionButton({
 }
 
 function ContactSignalCard({ children, className = '' }) {
+  const prefersReducedMotion = useReducedMotion();
   const cardRef = useRef(null);
   const [edgePos, setEdgePos] = useState({ x: 0, y: 0, active: false });
+  const [rotateX, setRotateX] = useState(0);
+  const [rotateY, setRotateY] = useState(0);
+  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
@@ -2948,74 +2952,120 @@ function ContactSignalCard({ children, className = '' }) {
     const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
     const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
     setEdgePos({ x, y, active: true });
+
+    if (!prefersReducedMotion) {
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotX = -((y - centerY) / centerY) * 8.5;
+      const rotY = ((x - centerX) / centerX) * 8.5;
+
+      setRotateX(rotX);
+      setRotateY(rotY);
+      setGlare({
+        x: (x / rect.width) * 100,
+        y: (y / rect.height) * 100,
+        opacity: 0.2,
+      });
+    }
   };
 
   const handleMouseLeave = () => {
     setEdgePos((prev) => ({ ...prev, active: false }));
+    setRotateX(0);
+    setRotateY(0);
+    setGlare((prev) => ({ ...prev, opacity: 0 }));
   };
 
   return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`relative rounded-none border border-[#2A2A2A] bg-[#141414] overflow-visible ${className}`}
-    >
-      <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
-        <RegistrationCrosshair />
-      </div>
-      <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
-        <RegistrationCrosshair />
-      </div>
-      <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
-        <RegistrationCrosshair />
-      </div>
-      <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
-        <RegistrationCrosshair />
-      </div>
-
-      {/* Perimeter-only laser edge highlight */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] z-10 overflow-visible"
+    <div style={{ perspective: 1100 }} className="relative w-full overflow-visible">
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { rotateX, rotateY }
+        }
+        transition={{ type: 'spring', stiffness: 280, damping: 22, mass: 0.45 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className={`relative rounded-none border border-[#2A2A2A] bg-[#141414] overflow-visible transition-shadow duration-300 ${
+          glare.opacity > 0
+            ? 'shadow-[0_20px_45px_-12px_rgba(0,0,0,0.85),0_0_25px_rgba(239,35,60,0.12)]'
+            : 'shadow-none'
+        } ${className}`}
       >
-        <defs>
-          <radialGradient
-            id="contactCardEdgeGlow"
-            cx={edgePos.x}
-            cy={edgePos.y}
-            r="190"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#EF233C" stopOpacity="1" />
-            <stop offset="45%" stopColor="#EF233C" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#EF233C" stopOpacity="0" />
-          </radialGradient>
-          <filter id="contactCardEdgeBlur" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <rect
-          x="0.75"
-          y="0.75"
-          width="calc(100% - 1.5px)"
-          height="calc(100% - 1.5px)"
-          fill="none"
-          stroke="url(#contactCardEdgeGlow)"
-          strokeWidth="1.5"
-          filter="url(#contactCardEdgeBlur)"
+        {/* Registration Crosshairs in 3D space */}
+        <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+          <RegistrationCrosshair />
+        </div>
+        <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+          <RegistrationCrosshair />
+        </div>
+        <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+          <RegistrationCrosshair />
+        </div>
+        <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+          <RegistrationCrosshair />
+        </div>
+
+        {/* 3D Specular Light Glare Sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-200"
           style={{
-            opacity: edgePos.active ? 1 : 0,
-            transition: 'opacity 0.25s ease',
+            opacity: glare.opacity,
+            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(239, 35, 60, 0.22), rgba(255, 255, 255, 0.1) 25%, transparent 65%)`,
+            transform: 'translateZ(1px)',
           }}
         />
-      </svg>
 
-      <div className="relative z-10">{children}</div>
+        {/* Perimeter-only laser edge highlight */}
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] z-10 overflow-visible"
+          style={{ transform: 'translateZ(2px)' }}
+        >
+          <defs>
+            <radialGradient
+              id="contactCardEdgeGlow"
+              cx={edgePos.x}
+              cy={edgePos.y}
+              r="190"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#EF233C" stopOpacity="1" />
+              <stop offset="45%" stopColor="#EF233C" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#EF233C" stopOpacity="0" />
+            </radialGradient>
+            <filter id="contactCardEdgeBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <rect
+            x="0.75"
+            y="0.75"
+            width="calc(100% - 1.5px)"
+            height="calc(100% - 1.5px)"
+            fill="none"
+            stroke="url(#contactCardEdgeGlow)"
+            strokeWidth="1.5"
+            filter="url(#contactCardEdgeBlur)"
+            style={{
+              opacity: edgePos.active ? 1 : 0,
+              transition: 'opacity 0.25s ease',
+            }}
+          />
+        </svg>
+
+        <div className="relative z-10" style={{ transform: 'translateZ(14px)', transformStyle: 'preserve-3d' }}>
+          {children}
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -3214,8 +3264,7 @@ function ContactSection({ palembangTime, onCursorChange }) {
                   <button
                     type="button"
                     onClick={(e) => handleCopyEmail(e, emailChannel.handle)}
-                    onMouseEnter={() => onCursorChange?.(copied ? 'COPIED ✓' : 'COPY EMAIL')}
-                    onMouseLeave={() => onCursorChange?.(null)}
+
                     className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#2A2A2A] hover:border-[#EF233C] bg-[#141414] hover:bg-[#1D1D1D] text-[#8E8D8A] hover:text-[#EF233C] text-[10px] uppercase tracking-wider transition-colors"
                     aria-label="Copy email address"
                   >
@@ -3249,13 +3298,11 @@ function ContactSection({ palembangTime, onCursorChange }) {
                   </button>
                 </div>
 
-                {/* Monumental Full-Width Magnetic CTA */}
-                <div className="pt-1">
-                  <MagneticActionButton
+                {/* Monumental Full-Width Direct CTA (No Magnetic Follower) */}
+                <div className="pt-1" style={{ transform: 'translateZ(18px)' }}>
+                  <a
                     href={emailChannel.href}
-                    onMouseEnter={() => onCursorChange?.('SEND MAIL ↗')}
-                    onMouseLeave={() => onCursorChange?.(null)}
-                    className="group relative w-full rounded-none inline-flex items-center justify-between gap-3 px-5 py-3.5 bg-[#EF233C] hover:bg-[#B91C1C] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors overflow-hidden"
+                    className="group relative w-full rounded-none inline-flex items-center justify-between gap-3 px-5 py-3.5 bg-[#EF233C] hover:bg-[#B91C1C] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors overflow-hidden cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
                       <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -3269,7 +3316,7 @@ function ContactSection({ palembangTime, onCursorChange }) {
                       <ArrowUpRight className="w-4 h-4 absolute inset-0 transition-all duration-300 ease-out group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:opacity-0" />
                       <ArrowUpRight className="w-4 h-4 absolute inset-0 -translate-x-4 translate-y-4 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
                     </span>
-                  </MagneticActionButton>
+                  </a>
                 </div>
 
                 {/* Floating Copy Feedback Banner */}
