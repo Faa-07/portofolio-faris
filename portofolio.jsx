@@ -2549,15 +2549,7 @@ function ExperienceArtworkPreview({ experience }) {
               Lihat Ukuran Penuh ↗
             </a>
           </div>
-          <div className="absolute bottom-2.5 right-2.5 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="px-2.5 py-1 bg-black/85 hover:bg-[#EF233C] text-[#F1EEE8] font-mono-tech text-[9px] uppercase tracking-wider border border-[#2A2A2A] transition-colors"
-            >
-              Ganti Foto
-            </button>
-          </div>
+
         </div>
       ) : (
         <div className="relative my-4 py-8 px-6 border border-dashed border-[#EF233C]/40 bg-[#0C1017]/80 flex flex-col items-center justify-center text-center">
