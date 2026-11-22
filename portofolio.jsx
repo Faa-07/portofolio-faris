@@ -387,7 +387,7 @@ function CustomSpringCursor({ label }) {
     <motion.div
       aria-hidden="true"
       style={{ x: smoothX, y: smoothY }}
-      className="pointer-events-none fixed top-0 left-0 z-50 hidden md:flex items-center gap-1.5 rounded-none bg-[#EF233C] px-3 py-1.5 font-mono-tech text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F1EEE8] shadow-lg"
+      className="pointer-events-none fixed top-0 left-0 z-50 hidden md:flex items-center gap-1.5 rounded-none bg-[#EF233C] px-3 py-1.5 font-mono-tech text-[10px] font-semibold tracking-[0.18em] uppercase text-[#FFFFFF] shadow-lg"
     >
       <span>{label}</span>
     </motion.div>
@@ -595,10 +595,10 @@ function Navbar({ activeSection, palembangTime, theme, onToggleTheme }) {
         className={`sticky top-0 z-40 transition-colors duration-300 ${
           scrolled
             ? theme === 'light'
-              ? 'bg-[#F8F7F4]/94 backdrop-blur-md border-b border-[#DCD6CC]'
+              ? 'bg-[#F5F2EB]/94 backdrop-blur-md border-b border-[#DCD5C9]'
               : 'bg-[#101010]/94 backdrop-blur-md border-b border-[#2A2A2A]'
             : theme === 'light'
-            ? 'bg-[#F8F7F4] border-b border-[#DCD6CC]/60'
+            ? 'bg-[#F5F2EB] border-b border-[#DCD5C9]/60'
             : 'bg-[#101010] border-b border-[#2A2A2A]/60'
         }`}
       >
@@ -3793,11 +3793,11 @@ export default function App() {
     if (theme === 'light') {
       root.classList.add('light');
       root.classList.remove('dark');
-      root.style.backgroundColor = '#F8F7F4';
-      root.style.color = '#141414';
+      root.style.backgroundColor = '#F5F2EB';
+      root.style.color = '#22211F';
       if (document.body) {
-        document.body.style.backgroundColor = '#F8F7F4';
-        document.body.style.color = '#141414';
+        document.body.style.backgroundColor = '#F5F2EB';
+        document.body.style.color = '#22211F';
       }
     } else {
       root.classList.add('dark');
@@ -3837,7 +3837,7 @@ export default function App() {
   }, []);
 
   return (
-    <div data-theme={theme} className={`relative min-h-screen ${theme === 'light' ? 'bg-[#F8F7F4] text-[#141414]' : 'bg-[#101010] text-[#F1EEE8]'} font-sans-editorial antialiased selection:bg-[#EF233C] selection:text-[#FFFFFF] overflow-x-clip`}>
+    <div data-theme={theme} className={`relative min-h-screen ${theme === 'light' ? 'bg-[#F5F2EB] text-[#22211F]' : 'bg-[#101010] text-[#F1EEE8]'} font-sans-editorial antialiased selection:bg-[#EF233C] selection:text-[#FFFFFF] overflow-x-clip`}>
       {/* Sibal-Inspired Monumental Preloader Animation */}
       <AnimatePresence mode="wait">
         {isLoading && (

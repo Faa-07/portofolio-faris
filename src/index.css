@@ -2,143 +2,219 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth global theme transition */
+/* Smooth global theme transition on root canvas only (avoiding thrashing individual elements) */
 html,
-body,
-header,
-main,
-section,
-article,
-div {
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ====================================================================
- * LIGHT EDITORIAL PAPER THEME OVERRIDES
+ * SOOTHING EDITORIAL WARM PAPER THEME (NON-GLARING, EASY ON THE EYES)
  * ==================================================================== */
 html.light,
 html.light body {
-  background-color: #F8F7F4 !important;
-  color: #141414 !important;
+  background-color: #F5F2EB !important;
+  color: #22211F !important;
   color-scheme: light;
 }
 
 /* Base Canvas & Backgrounds */
-html.light .bg-\[\#101010\] {
-  background-color: #F8F7F4 !important;
+html.light .bg-\[\#101010\],
+html.light .bg-\[\#F8F7F4\],
+html.light .bg-\[\#F5F2EB\] {
+  background-color: #F5F2EB !important;
 }
 
-html.light .bg-\[\#101010\]\/90 {
-  background-color: rgba(248, 247, 244, 0.90) !important;
+html.light .bg-\[\#101010\]\/90,
+html.light .bg-\[\#101010\]\/94,
+html.light .bg-\[\#F8F7F4\]\/94,
+html.light .bg-\[\#F5F2EB\]\/94 {
+  background-color: rgba(245, 242, 235, 0.94) !important;
 }
 
-html.light .bg-\[\#101010\]\/94 {
-  background-color: rgba(248, 247, 244, 0.94) !important;
+/* Cards & Primary Elevated Surfaces (Soft Warm Paper, NOT Blinding Pure White) */
+html.light .bg-\[\#141414\],
+html.light .bg-\[\#090C10\],
+html.light .bg-\[\#07090C\],
+html.light .bg-\[\#0A0D12\],
+html.light .bg-\[\#0C1017\] {
+  background-color: #FBF9F5 !important;
 }
 
-/* Cards & Elevated Surfaces */
-html.light .bg-\[\#141414\] {
-  background-color: #FFFFFF !important;
+html.light .bg-\[\#0C1017\]\/80 {
+  background-color: rgba(251, 249, 245, 0.92) !important;
 }
 
-html.light .bg-\[\#121212\] {
-  background-color: #F0ECE4 !important;
-}
-
+/* Nested Devices, Code Panels & Inner Frames (Soft Warm Linen) */
+html.light .bg-\[\#12161F\],
+html.light .bg-\[\#12161F\]\/80,
+html.light .bg-\[\#05070A\],
+html.light .bg-\[\#030406\],
+html.light .bg-\[\#040507\],
+html.light .bg-\[\#020304\],
+html.light .bg-\[\#0D0D0D\],
+html.light .bg-\[\#1C1C1C\],
+html.light .bg-\[\#121212\],
 html.light .bg-\[\#1D1D1D\] {
-  background-color: #F0ECE4 !important;
+  background-color: #EFEAE1 !important;
 }
 
 html.light .hover\:bg-\[\#1D1D1D\]:hover {
-  background-color: #E5E0D5 !important;
+  background-color: #E5DFD4 !important;
 }
 
 html.light .bg-\[\#1D1D1D\]\/55,
 html.light .bg-\[\#1D1D1D\]\/60 {
-  background-color: rgba(240, 236, 228, 0.75) !important;
+  background-color: rgba(239, 234, 225, 0.75) !important;
 }
 
-html.light .hover\:bg-\[\#1D1D1D\]\/60:hover {
-  background-color: rgba(229, 224, 213, 0.85) !important;
+html.light .hover\:bg-\[\#1D1D1D\]\/60:hover,
+html.light .hover\:bg-\[\#1D1D1D\]\/55:hover {
+  background-color: rgba(229, 223, 212, 0.85) !important;
 }
 
 html.light .bg-\[\#2A2A2A\] {
-  background-color: #DCD6CC !important;
+  background-color: #DCD5C9 !important;
 }
 
-/* Borders & Structural Dividers */
-html.light .border-\[\#2A2A2A\] {
-  border-color: #DCD6CC !important;
+/* Borders & Structural Hairlines */
+html.light .border-\[\#2A2A2A\],
+html.light .border-\[\#1E2630\],
+html.light .border-\[\#2A3441\],
+html.light .border-\[\#1A222C\],
+html.light .border-\[\#141820\],
+html.light .border-\[\#DCD6CC\],
+html.light .border-\[\#DCD5C9\] {
+  border-color: #DCD5C9 !important;
 }
 
-html.light .hover\:border-\[\#2A2A2A\]:hover {
-  border-color: #DCD6CC !important;
+html.light .hover\:border-\[\#2A2A2A\]:hover,
+html.light .hover\:border-\[\#1E2630\]:hover {
+  border-color: #DCD5C9 !important;
 }
 
 html.light .border-\[\#2A2A2A\]\/25,
 html.light .border-\[\#2A2A2A\]\/35,
 html.light .border-\[\#2A2A2A\]\/40,
-html.light .border-\[\#2A2A2A\]\/60 {
-  border-color: rgba(220, 214, 204, 0.65) !important;
+html.light .border-\[\#2A2A2A\]\/60,
+html.light .border-\[\#1E2630\]\/60,
+html.light .border-\[\#1E2630\]\/70,
+html.light .border-\[\#DCD6CC\]\/60,
+html.light .border-\[\#DCD5C9\]\/60 {
+  border-color: rgba(220, 213, 201, 0.7) !important;
 }
 
-html.light .divide-\[\#2A2A2A\] > :not([hidden]) ~ :not([hidden]) {
-  border-color: #DCD6CC !important;
+html.light .divide-\[\#2A2A2A\] > :not([hidden]) ~ :not([hidden]),
+html.light .divide-\[\#1E2630\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #DCD5C9 !important;
 }
 
-/* Typography & Labels */
+/* Typography — Warm Charcoal & Muted Slate (No Harsh Black) */
 html.light .text-\[\#F1EEE8\] {
-  color: #141414 !important;
+  color: #22211F !important;
 }
 
-html.light .text-\[\#F1EEE8\]\/80 {
-  color: rgba(20, 20, 20, 0.8) !important;
-}
-
-html.light .text-\[\#F1EEE8\]\/85 {
-  color: rgba(20, 20, 20, 0.85) !important;
-}
-
+html.light .text-\[\#F1EEE8\]\/80,
+html.light .text-\[\#F1EEE8\]\/85,
 html.light .text-\[\#F1EEE8\]\/90 {
-  color: rgba(20, 20, 20, 0.9) !important;
+  color: rgba(34, 33, 31, 0.85) !important;
 }
 
 html.light .text-\[\#8E8D8A\] {
-  color: #635F59 !important;
+  color: #6B665E !important;
 }
 
-html.light .text-\[\#2A2A2A\] {
-  color: #C0B9AD !important;
+html.light .text-\[\#2A2A2A\],
+html.light .text-\[\#2A3441\] {
+  color: #B5AEA0 !important;
 }
 
 html.light .group:hover .group-hover\:text-\[\#F1EEE8\] {
-  color: #141414 !important;
+  color: #22211F !important;
 }
 
-/* Red CTA Buttons & Badges Keep White Text */
-html.light a.bg-\[\#EF233C\],
-html.light button.bg-\[\#EF233C\],
-html.light a.bg-\[\#EF233C\] span,
-html.light button.bg-\[\#EF233C\] span,
-html.light a.bg-\[\#EF233C\] .text-\[\#F1EEE8\],
-html.light button.bg-\[\#EF233C\] .text-\[\#F1EEE8\] {
-  color: #FFFFFF !important;
+/* Eye-Friendly Crimson Ruby Accents (Softened from Screaming Neon #EF233C) */
+html.light .text-\[\#EF233C\] {
+  color: #BA182D !important;
+}
+
+html.light .bg-\[\#EF233C\] {
+  background-color: #BA182D !important;
+}
+
+html.light .border-\[\#EF233C\] {
+  border-color: #BA182D !important;
+}
+
+html.light .group:hover .group-hover\:border-\[\#EF233C\] {
+  border-color: #BA182D !important;
+}
+
+html.light .group:hover .group-hover\:bg-\[\#EF233C\] {
+  background-color: #BA182D !important;
+}
+
+html.light .group:hover .group-hover\:text-\[\#EF233C\] {
+  color: #BA182D !important;
+}
+
+html.light .hover\:border-\[\#EF233C\]:hover {
+  border-color: #BA182D !important;
+}
+
+html.light .hover\:text-\[\#EF233C\]:hover {
+  color: #BA182D !important;
 }
 
 html.light .hover\:bg-\[\#B91C1C\]:hover {
-  background-color: #B91C1C !important;
+  background-color: #9E1224 !important;
+}
+
+/* Red Badges, Buttons & Interactive Elements Always Keep Crisp White Text */
+html.light a.bg-\[\#EF233C\],
+html.light button.bg-\[\#EF233C\],
+html.light div.bg-\[\#EF233C\],
+html.light span.bg-\[\#EF233C\],
+html.light a.bg-\[\#EF233C\] *,
+html.light button.bg-\[\#EF233C\] *,
+html.light div.bg-\[\#EF233C\] *,
+html.light span.bg-\[\#EF233C\] *,
+html.light .bg-\[\#EF233C\] *,
+html.light .group:hover .group-hover\:bg-\[\#EF233C\] *,
+html.light .text-\[\#FFFFFF\] {
   color: #FFFFFF !important;
+}
+
+/* Modal Backdrops & Shadows in Light Mode */
+html.light .bg-black\/85 {
+  background-color: rgba(38, 34, 30, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+html.light img.bg-black\/85 {
+  background-color: #EFEAE1 !important;
+}
+
+html.light .shadow-\[0_25px_80px_rgba\(0\,0\,0\,0\.95\)\],
+html.light .shadow-\[0_20px_50px_rgba\(0\,0\,0\,0\.85\)\] {
+  box-shadow: 0 16px 40px rgba(45, 38, 30, 0.08) !important;
+}
+
+/* Remove dark text shadows in Light Mode so typography is razor-sharp */
+html.light [style*="textShadow"],
+html.light [style*="text-shadow"] {
+  text-shadow: none !important;
 }
 
 /* Scrollbars in Light Mode */
 html.light ::-webkit-scrollbar-track {
-  background: #F8F7F4 !important;
+  background: #F5F2EB !important;
 }
 
 html.light ::-webkit-scrollbar-thumb {
-  background: #DCD6CC !important;
+  background: #DCD5C9 !important;
 }
 
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: #EF233C !important;
+  background: #BA182D !important;
 }
