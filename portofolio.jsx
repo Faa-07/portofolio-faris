@@ -1547,14 +1547,7 @@ function AboutSection() {
                 <span className="text-[#EF233C] font-semibold">FIG. 01</span>
               </div>
 
-              {/* Bottom HUD Coordinates */}
-              <div className="relative z-10 border-t border-white/10 pt-2 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.14em] uppercase text-[#F1EEE8] bg-black/40 backdrop-blur-sm px-2.5 py-1.5 border border-[#2A2A2A]/80">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-none bg-[#EF233C] animate-pulse" />
-                  <span>PALEMBANG, ID</span>
-                </span>
-                <span className="text-[#8E8D8A]">{PROFILE_META.coordinates}</span>
-              </div>
+
             </div>
 
             <div className="mt-3 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.12em] uppercase text-[#8E8D8A]">
