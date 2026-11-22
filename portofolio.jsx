@@ -2538,17 +2538,7 @@ function ExperienceArtworkPreview({ experience }) {
             onError={() => setImgError(true)}
             className="w-full h-full object-contain bg-black/85 transition-transform duration-500 group-hover/img:scale-[1.02]"
           />
-          {/* Quick Action Links */}
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-2 opacity-0 group-hover/img:opacity-100 transition-opacity">
-            <a
-              href={activePhotoSrc}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-2.5 py-1 bg-black/85 hover:bg-[#EF233C] text-[#F1EEE8] font-mono-tech text-[9px] uppercase tracking-wider border border-[#2A2A2A] transition-colors"
-            >
-              Lihat Ukuran Penuh ↗
-            </a>
-          </div>
+
 
         </div>
       ) : (
