@@ -595,10 +595,10 @@ function Navbar({ activeSection, palembangTime, theme, onToggleTheme }) {
         className={`sticky top-0 z-40 transition-colors duration-300 ${
           scrolled
             ? theme === 'light'
-              ? 'bg-[#F4F5F7]/94 backdrop-blur-md border-b border-[#E0E3E8]'
+              ? 'bg-[#EAECF0]/94 backdrop-blur-md border-b border-[#D0D5DD]'
               : 'bg-[#101010]/94 backdrop-blur-md border-b border-[#2A2A2A]'
             : theme === 'light'
-            ? 'bg-[#F4F5F7] border-b border-[#E0E3E8]/60'
+            ? 'bg-[#EAECF0] border-b border-[#D0D5DD]/60'
             : 'bg-[#101010] border-b border-[#2A2A2A]/60'
         }`}
       >
@@ -3793,11 +3793,11 @@ export default function App() {
     if (theme === 'light') {
       root.classList.add('light');
       root.classList.remove('dark');
-      root.style.backgroundColor = '#F4F5F7';
-      root.style.color = '#1A1C1E';
+      root.style.backgroundColor = '#EAECF0';
+      root.style.color = '#1D2939';
       if (document.body) {
-        document.body.style.backgroundColor = '#F4F5F7';
-        document.body.style.color = '#1A1C1E';
+        document.body.style.backgroundColor = '#EAECF0';
+        document.body.style.color = '#1D2939';
       }
     } else {
       root.classList.add('dark');
@@ -3837,7 +3837,7 @@ export default function App() {
   }, []);
 
   return (
-    <div data-theme={theme} className={`relative min-h-screen ${theme === 'light' ? 'bg-[#F4F5F7] text-[#1A1C1E]' : 'bg-[#101010] text-[#F1EEE8]'} font-sans-editorial antialiased selection:bg-[#EF233C] selection:text-[#FFFFFF] overflow-x-clip`}>
+    <div data-theme={theme} className={`relative min-h-screen ${theme === 'light' ? 'bg-[#EAECF0] text-[#1D2939]' : 'bg-[#101010] text-[#F1EEE8]'} font-sans-editorial antialiased selection:bg-[#EF233C] selection:text-[#FFFFFF] overflow-x-clip`}>
       {/* Sibal-Inspired Monumental Preloader Animation */}
       <AnimatePresence mode="wait">
         {isLoading && (
