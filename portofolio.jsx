@@ -3374,15 +3374,12 @@ function ContactSection({ palembangTime, onCursorChange }) {
                         </span>
 
                         <div className="transition-transform duration-300 group-hover:translate-x-1.5 min-w-0">
-                          <div className="flex items-center gap-2.5">
+                          <div>
                             <LandoRollingText
                               text={channel.label.toUpperCase()}
                               className="text-lg sm:text-xl font-extrabold tracking-tight text-[#F1EEE8]"
                               activeColor="text-[#EF233C]"
                             />
-                            <span className="hidden md:inline-block font-mono-tech text-[9px] tracking-[0.18em] uppercase px-2 py-0.5 border border-[#2A2A2A] bg-[#141414] text-[#8E8D8A] group-hover:border-[#EF233C]/50 group-hover:text-[#EF233C] transition-colors">
-                              {channel.actionLabel}
-                            </span>
                           </div>
                           <span className="block font-mono-tech text-xs text-[#8E8D8A] group-hover:text-[#F1EEE8] transition-colors truncate mt-0.5 max-w-[220px] sm:max-w-[280px]">
                             {channel.handle}
