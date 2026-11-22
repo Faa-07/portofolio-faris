@@ -1590,20 +1590,7 @@ const getPillarIcon = (index) => {
 
 function SkillsSection() {
   const prefersReducedMotion = useReducedMotion();
-  const [selectedFilter, setSelectedFilter] = useState('all');
   const [hoveredPillar, setHoveredPillar] = useState(null);
-
-  const filterTabs = [
-    { id: 'all', label: 'ALL CAPABILITIES', count: '12' },
-    { id: '01', label: '01 / FRONTEND', count: '06' },
-    { id: '02', label: '02 / PROGRAMMING', count: '02' },
-    { id: '03', label: '03 / UI/UX', count: '02' },
-    { id: '04', label: '04 / NETWORKS', count: '02' },
-  ];
-
-  const displayedPillars = selectedFilter === 'all'
-    ? EXPERTISE_PILLARS
-    : EXPERTISE_PILLARS.filter((p) => p.index === selectedFilter);
 
   return (
     <SwissEditorialBand
@@ -1612,148 +1599,78 @@ function SkillsSection() {
       subtitle="TOOLKIT & STACK"
       title="SKILLS"
       layout="stacked"
-      headerMeta="04 CORE PILLARS // 12 TECH STACKS"
+      headerMeta="04 CORE PILLARS"
     >
-      <div className="space-y-6">
-        {/* Interactive Domain Filter & Live Telemetry Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#2A2A2A]">
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {filterTabs.map((tab) => {
-              const isActive = selectedFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSelectedFilter(tab.id)}
-                  className={`relative px-3 py-1.5 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider transition-colors border ${
-                    isActive
-                      ? 'border-[#EF233C] text-[#F1EEE8] bg-[#141414]'
-                      : 'border-[#2A2A2A] text-[#8E8D8A] hover:border-[#404040] hover:text-[#F1EEE8] bg-[#101010]'
-                  }`}
-                >
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    {isActive && <span className="w-1.5 h-1.5 bg-[#EF233C]" />}
-                    <span>{tab.label}</span>
-                    <span className="text-[#8E8D8A] text-[9px]">({tab.count})</span>
-                  </span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeSkillTabIndicator"
-                      className="absolute inset-0 bg-[#EF233C]/10 pointer-events-none"
-                      transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#2A2A2A] bg-[#101010]">
+        {EXPERTISE_PILLARS.map((pillar, idx) => {
+          const IconComponent = getPillarIcon(pillar.index);
+          const isHovered = hoveredPillar === pillar.index;
 
-          {/* Right-Side Telemetry Badge */}
-          <div className="hidden md:flex items-center gap-3 font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#8E8D8A]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EF233C] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EF233C]" />
-            </span>
-            <span className="text-[#F1EEE8]">STATUS: 100% OPERATIONAL</span>
-          </div>
-        </div>
-
-        {/* 4-Column Architectural Stage Grid */}
-        <motion.div
-          layout
-          className={`grid grid-cols-1 ${
-            selectedFilter === 'all'
-              ? 'sm:grid-cols-2 lg:grid-cols-4'
-              : 'sm:grid-cols-1 max-w-2xl'
-          } border-t border-l border-[#2A2A2A] bg-[#101010]`}
-        >
-          {displayedPillars.map((pillar, idx) => {
-            const IconComponent = getPillarIcon(pillar.index);
-            const isHovered = hoveredPillar === pillar.index;
-
-            return (
-              <motion.div
-                key={pillar.index}
-                layout
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                onMouseEnter={() => setHoveredPillar(pillar.index)}
-                onMouseLeave={() => setHoveredPillar(null)}
-                className={`group relative border-r border-b border-[#2A2A2A] p-5 sm:p-6 xl:p-7 flex flex-col justify-between transition-all duration-300 rounded-none overflow-hidden ${
-                  isHovered ? 'bg-[#181818]' : 'bg-[#101010] hover:bg-[#151515]'
+          return (
+            <motion.div
+              key={pillar.index}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              onMouseEnter={() => setHoveredPillar(pillar.index)}
+              onMouseLeave={() => setHoveredPillar(null)}
+              className={`group relative border-r border-b border-[#2A2A2A] p-5 sm:p-6 xl:p-7 flex flex-col justify-between transition-all duration-300 rounded-none overflow-hidden ${
+                isHovered ? 'bg-[#181818]' : 'bg-[#101010] hover:bg-[#151515]'
+              }`}
+            >
+              {/* Top Active Laser Hairline Indicator */}
+              <div
+                className={`absolute top-0 left-0 right-0 h-[2px] bg-[#EF233C] transition-transform duration-500 origin-left ${
+                  isHovered ? 'scale-x-100' : 'scale-x-0'
                 }`}
-              >
-                {/* Top Active Laser Hairline Indicator */}
-                <div
-                  className={`absolute top-0 left-0 right-0 h-[2px] bg-[#EF233C] transition-transform duration-500 origin-left ${
-                    isHovered ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
+              />
 
-                <RegistrationCrosshair className="absolute -top-[7px] -right-[4px]" />
-                <RegistrationCrosshair className="absolute -bottom-[7px] -left-[4px]" />
+              <RegistrationCrosshair className="absolute -top-[7px] -right-[4px]" />
+              <RegistrationCrosshair className="absolute -bottom-[7px] -left-[4px]" />
 
-                {/* Pillar Header with Framed Icon */}
-                <div>
-                  <div className="flex items-center justify-between pb-3.5 border-b border-[#2A2A2A]">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-none border border-[#2A2A2A] bg-[#141414] group-hover:border-[#EF233C] flex items-center justify-center transition-colors">
-                        <IconComponent className="w-3.5 h-3.5 text-[#EF233C]" />
-                      </div>
-                      <span className="font-mono-tech text-xs font-semibold text-[#EF233C] tracking-wider">
-                        {pillar.index} // PILLAR
-                      </span>
+              {/* Pillar Header with Framed Icon */}
+              <div>
+                <div className="flex items-center justify-between pb-3.5 border-b border-[#2A2A2A]">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-none border border-[#2A2A2A] bg-[#141414] group-hover:border-[#EF233C] flex items-center justify-center transition-colors">
+                      <IconComponent className="w-3.5 h-3.5 text-[#EF233C]" />
                     </div>
-                    <span className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#8E8D8A]">
-                      0{pillar.skills.length} TECHS
+                    <span className="font-mono-tech text-xs font-semibold text-[#EF233C] tracking-wider">
+                      {pillar.index} // PILLAR
                     </span>
                   </div>
-
-                  <h3 className="mt-4 text-lg xl:text-xl font-bold tracking-[-0.02em] text-[#F1EEE8] group-hover:text-[#EF233C] transition-colors leading-snug">
-                    {pillar.category}
-                  </h3>
-
-                  <p className="mt-2 text-xs text-[#8E8D8A] leading-relaxed">
-                    {pillar.subtitle}
-                  </p>
+                  <span className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#8E8D8A]">
+                    0{pillar.skills.length} ITEMS
+                  </span>
                 </div>
 
-                {/* Tech Chips with Interactive Polish */}
-                <div className="mt-7 pt-4 border-t border-[#2A2A2A]">
-                  <div className="font-mono-tech text-[9px] uppercase tracking-[0.18em] text-[#8E8D8A] mb-2.5 flex items-center gap-2">
-                    <span className="w-1 h-1 bg-[#EF233C]" />
-                    <span>ACTIVE STACK:</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {pillar.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="group/chip inline-flex items-center gap-1.5 rounded-none font-mono-tech text-[11px] xl:text-xs px-2.5 xl:px-3 py-1.5 bg-[#141414] hover:bg-[#1D1D1D] border border-[#2A2A2A] hover:border-[#EF233C] text-[#F1EEE8] hover:text-[#FFFFFF] transition-all duration-200 cursor-default select-none shadow-sm hover:shadow-[0_2px_10px_rgba(239,35,60,0.15)]"
-                      >
-                        <span className="w-1 h-1 rounded-none bg-[#EF233C]/60 group-hover/chip:bg-[#EF233C] group-hover/chip:scale-125 transition-transform" />
-                        <span>{skill}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+                <h3 className="mt-4 text-lg xl:text-xl font-bold tracking-[-0.02em] text-[#F1EEE8] group-hover:text-[#EF233C] transition-colors leading-snug">
+                  {pillar.category}
+                </h3>
 
-        {/* Bottom Architectural Summary Bar */}
-        <div className="p-3.5 sm:p-4 border border-[#2A2A2A] bg-[#0E0E0E] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#8E8D8A]">
-          <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 bg-[#EF233C]" />
-            <span className="text-[#F1EEE8] font-semibold">METHODOLOGY:</span>
-            <span>MODULAR ARCHITECTURE • CLEAN CODE • RESPONSIVE REFLOW</span>
-          </div>
-          <div className="flex items-center gap-2 text-[#EF233C]">
-            <span>SYSTEM READINESS // 2026</span>
-          </div>
-        </div>
+                <p className="mt-2 text-xs text-[#8E8D8A] leading-relaxed">
+                  {pillar.subtitle}
+                </p>
+              </div>
+
+              {/* Tech Chips with Interactive Polish */}
+              <div className="mt-7 pt-4 border-t border-[#2A2A2A]">
+                <div className="flex flex-wrap gap-2">
+                  {pillar.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="group/chip inline-flex items-center gap-1.5 rounded-none font-mono-tech text-[11px] xl:text-xs px-2.5 xl:px-3 py-1.5 bg-[#141414] hover:bg-[#1D1D1D] border border-[#2A2A2A] hover:border-[#EF233C] text-[#F1EEE8] hover:text-[#FFFFFF] transition-all duration-200 cursor-default select-none shadow-sm hover:shadow-[0_2px_10px_rgba(239,35,60,0.15)]"
+                    >
+                      <span className="w-1 h-1 rounded-none bg-[#EF233C]/60 group-hover/chip:bg-[#EF233C] group-hover/chip:scale-125 transition-transform" />
+                      <span>{skill}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </SwissEditorialBand>
   );
