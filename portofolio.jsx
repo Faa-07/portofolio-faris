@@ -3169,8 +3169,8 @@ function ContactSection({ palembangTime, onCursorChange }) {
                       <span>Start a Project</span>
                     </span>
                     <span className="relative w-4 h-4 overflow-hidden shrink-0">
-                      <ArrowUpRight className="w-4 h-4 absolute inset-0 transition-transform duration-300 ease-out group-hover:translate-x-4 group-hover:-translate-y-4" />
-                      <ArrowUpRight className="w-4 h-4 absolute inset-0 -translate-x-4 translate-y-4 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0" />
+                      <ArrowUpRight className="w-4 h-4 absolute inset-0 transition-all duration-300 ease-out group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:opacity-0" />
+                      <ArrowUpRight className="w-4 h-4 absolute inset-0 -translate-x-4 translate-y-4 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
                     </span>
                   </MagneticActionButton>
 
@@ -3364,8 +3364,8 @@ function ContactSection({ palembangTime, onCursorChange }) {
                         )}
 
                         <span className="relative w-10 h-10 rounded-none border border-[#2A2A2A] group-hover:border-[#EF233C] group-hover:bg-[#EF233C] flex items-center justify-center text-[#F1EEE8] transition-colors duration-300 shrink-0 overflow-hidden pointer-events-none">
-                          <ArrowUpRight className="w-4 h-4 absolute transition-transform duration-300 ease-out group-hover:translate-x-5 group-hover:-translate-y-5" />
-                          <ArrowUpRight className="w-4 h-4 absolute -translate-x-5 translate-y-5 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 text-[#FFFFFF]" />
+                          <ArrowUpRight className="w-4 h-4 absolute transition-all duration-300 ease-out group-hover:translate-x-6 group-hover:-translate-y-6 group-hover:opacity-0" />
+                          <ArrowUpRight className="w-4 h-4 absolute -translate-x-6 translate-y-6 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 text-[#FFFFFF]" />
                         </span>
                       </div>
                     </motion.div>
