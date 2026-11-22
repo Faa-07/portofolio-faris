@@ -2961,10 +2961,18 @@ function ContactSignalCard({ children, className = '' }) {
       onMouseLeave={handleMouseLeave}
       className={`relative rounded-none border border-[#2A2A2A] bg-[#141414] overflow-visible ${className}`}
     >
-      <RegistrationCrosshair className="absolute -top-[7px] -left-[4px] z-20" />
-      <RegistrationCrosshair className="absolute -top-[7px] -right-[4px] z-20" />
-      <RegistrationCrosshair className="absolute -bottom-[7px] -left-[4px] z-20" />
-      <RegistrationCrosshair className="absolute -bottom-[7px] -right-[4px] z-20" />
+      <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
+        <RegistrationCrosshair />
+      </div>
+      <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
+        <RegistrationCrosshair />
+      </div>
+      <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
+        <RegistrationCrosshair />
+      </div>
+      <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-20">
+        <RegistrationCrosshair />
+      </div>
 
       {/* Perimeter-only laser edge highlight */}
       <svg
@@ -3148,13 +3156,13 @@ function ContactSection({ palembangTime, onCursorChange }) {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <ContactSignalCard className="p-5 sm:p-6 space-y-5">
-                {/* Status Header with Animated Signal Equalizer */}
+              <ContactSignalCard className="p-5 sm:p-6 space-y-4">
+                {/* Status Header with Animated Circular Radar Beacon */}
                 <div className="flex items-center justify-between pb-3.5 border-b border-[#2A2A2A] font-mono-tech text-[10px] tracking-[0.2em] uppercase">
                   <div className="flex items-center gap-2.5 text-[#F1EEE8]">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full bg-[#EF233C] opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 bg-[#EF233C]" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EF233C] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EF233C]" />
                     </span>
                     <span className="font-semibold">{PROFILE_META.availability}</span>
                   </div>
@@ -3182,34 +3190,80 @@ function ContactSection({ palembangTime, onCursorChange }) {
                   </div>
                 </div>
 
-                {/* Location & Live Local Time */}
-                <div className="grid grid-cols-2 gap-4 font-mono-tech text-xs">
+                {/* Location & Live Local Time Telemetry */}
+                <div className="grid grid-cols-2 gap-4 font-mono-tech text-xs py-1">
                   <div className="space-y-1">
                     <span className="flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-[#8E8D8A]">
                       <MapPin className="w-3 h-3 text-[#EF233C]" />
                       BASE
                     </span>
-                    <p className="text-[#F1EEE8] font-medium">Palembang, ID</p>
+                    <p className="text-[#F1EEE8] font-medium text-xs sm:text-sm">Palembang, ID</p>
                   </div>
                   <div className="space-y-1">
                     <span className="flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-[#8E8D8A]">
                       <Clock className="w-3 h-3 text-[#EF233C]" />
                       LOCAL TIME
                     </span>
-                    <p className="text-[#F1EEE8] font-medium">{palembangTime || 'WIB // GMT+7'}</p>
+                    <p className="text-[#F1EEE8] font-medium text-xs sm:text-sm">{palembangTime || 'WIB // GMT+7'}</p>
                   </div>
                 </div>
 
-                {/* Magnetic Primary Email CTA + Quick Copy Trigger */}
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                {/* Direct Transmission Address Box with Integrated Copy Action */}
+                <div className="p-2.5 sm:p-3 border border-[#2A2A2A] bg-[#101010] flex items-center justify-between gap-2.5 font-mono-tech text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Mail className="w-3.5 h-3.5 text-[#EF233C] shrink-0" />
+                    <span className="text-[#F1EEE8] truncate select-all text-[11px] sm:text-xs">
+                      {emailChannel.handle}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => handleCopyEmail(e, emailChannel.handle)}
+                    onMouseEnter={() => onCursorChange?.(copied ? 'COPIED ✓' : 'COPY EMAIL')}
+                    onMouseLeave={() => onCursorChange?.(null)}
+                    className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#2A2A2A] hover:border-[#EF233C] bg-[#141414] hover:bg-[#1D1D1D] text-[#8E8D8A] hover:text-[#EF233C] text-[10px] uppercase tracking-wider transition-colors"
+                    aria-label="Copy email address"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copied ? (
+                        <motion.span
+                          key="copied-icon"
+                          initial={{ scale: 0.6, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0.6, opacity: 0 }}
+                          transition={{ duration: 0.16 }}
+                          className="inline-flex items-center gap-1 text-[#EF233C]"
+                        >
+                          <Check className="w-3 h-3" />
+                          <span>Copied</span>
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy-icon"
+                          initial={{ scale: 0.6, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0.6, opacity: 0 }}
+                          transition={{ duration: 0.16 }}
+                          className="inline-flex items-center gap-1"
+                        >
+                          <Copy className="w-3 h-3 text-[#EF233C]" />
+                          <span>Copy</span>
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                </div>
+
+                {/* Monumental Full-Width Magnetic CTA */}
+                <div className="pt-1">
                   <MagneticActionButton
                     href={emailChannel.href}
                     onMouseEnter={() => onCursorChange?.('SEND MAIL ↗')}
                     onMouseLeave={() => onCursorChange?.(null)}
-                    className="group relative flex-1 min-w-[190px] rounded-none inline-flex items-center justify-between gap-3 px-4 py-3 bg-[#EF233C] hover:bg-[#B91C1C] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors overflow-hidden"
+                    className="group relative w-full rounded-none inline-flex items-center justify-between gap-3 px-5 py-3.5 bg-[#EF233C] hover:bg-[#B91C1C] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors overflow-hidden"
                   >
-                    <span className="flex items-center gap-2">
-                      <Send className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="flex items-center gap-2.5">
+                      <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       <LandoRollingText
                         text="START A PROJECT"
                         className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em]"
@@ -3221,58 +3275,21 @@ function ContactSection({ palembangTime, onCursorChange }) {
                       <ArrowUpRight className="w-4 h-4 absolute inset-0 -translate-x-4 translate-y-4 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
                     </span>
                   </MagneticActionButton>
-
-                  <button
-                    type="button"
-                    onClick={(e) => handleCopyEmail(e, emailChannel.handle)}
-                    onMouseEnter={() => onCursorChange?.(copied ? 'COPIED ✓' : 'COPY EMAIL')}
-                    onMouseLeave={() => onCursorChange?.(null)}
-                    className="rounded-none inline-flex items-center justify-center gap-2 px-4 py-3 border border-[#2A2A2A] hover:border-[#EF233C] bg-[#101010] hover:bg-[#1D1D1D] text-[#F1EEE8] font-mono-tech text-xs uppercase tracking-[0.16em] transition-colors"
-                    aria-label="Copy email address"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {copied ? (
-                        <motion.span
-                          key="copied-icon"
-                          initial={{ scale: 0.6, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0.6, opacity: 0 }}
-                          transition={{ duration: 0.16 }}
-                          className="inline-flex items-center gap-1.5 text-[#EF233C]"
-                        >
-                          <Check className="w-3.5 h-3.5" />
-                          <span>Copied</span>
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="copy-icon"
-                          initial={{ scale: 0.6, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0.6, opacity: 0 }}
-                          transition={{ duration: 0.16 }}
-                          className="inline-flex items-center gap-1.5"
-                        >
-                          <Copy className="w-3.5 h-3.5 text-[#EF233C]" />
-                          <span>Copy</span>
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </button>
                 </div>
 
                 {/* Floating Copy Feedback Banner */}
                 <AnimatePresence>
                   {copied && (
                     <motion.div
-                      initial={{ opacity: 0, y: 6, height: 0 }}
+                      initial={{ opacity: 0, y: 4, height: 0 }}
                       animate={{ opacity: 1, y: 0, height: 'auto' }}
                       exit={{ opacity: 0, y: -4, height: 0 }}
-                      transition={{ duration: 0.22 }}
+                      transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <div className="pt-2 flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#EF233C]">
+                      <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#EF233C]">
                         <Check className="w-3.5 h-3.5 shrink-0" />
-                        <span>Email disalin ke clipboard — {emailChannel.handle}</span>
+                        <span>Email disalin ke clipboard</span>
                       </div>
                     </motion.div>
                   )}
