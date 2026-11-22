@@ -2995,36 +2995,36 @@ function ContactSignalCard({ children, className = '' }) {
           tilt.isHovered
             ? 'shadow-[0_20px_45px_-12px_rgba(0,0,0,0.85),0_0_25px_rgba(239,35,60,0.12)]'
             : 'shadow-none'
-        } ${className}`}
+        }`}
       >
         {/* Registration Crosshairs locked directly to card corners */}
-        <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
+        <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
           <RegistrationCrosshair />
         </div>
-        <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
+        <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
           <RegistrationCrosshair />
         </div>
-        <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
+        <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
           <RegistrationCrosshair />
         </div>
-        <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
+        <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
           <RegistrationCrosshair />
         </div>
 
         {/* 3D Specular Light Glare Sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-200 !m-0"
           style={{
             opacity: glare.opacity,
             background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(239, 35, 60, 0.18), rgba(255, 255, 255, 0.08) 25%, transparent 65%)`,
           }}
         />
 
-        {/* 100% Synchronized Perimeter Laser Border Highlight (Pure CSS - No SVG clipping/offset) */}
+        {/* 100% Synchronized Perimeter Laser Border Highlight (Pure CSS - Locked to exact card edges) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-[1px] rounded-none transition-opacity duration-200 z-10"
+          className="pointer-events-none absolute -inset-[1px] rounded-none transition-opacity duration-200 z-10 !m-0"
           style={{
             opacity: tilt.isHovered ? 1 : 0,
             border: '1.5px solid transparent',
@@ -3033,8 +3033,8 @@ function ContactSignalCard({ children, className = '' }) {
           }}
         />
 
-        {/* Inner Content Layer */}
-        <div className="relative z-10">
+        {/* Inner Content Layer (Receives padding & space-y without affecting perimeter elements) */}
+        <div className={`relative z-10 ${className}`}>
           {children}
         </div>
       </motion.div>
