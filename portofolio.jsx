@@ -2940,72 +2940,74 @@ function MagneticActionButton({
 
 function ContactSignalCard({ children, className = '' }) {
   const prefersReducedMotion = useReducedMotion();
-  const cardRef = useRef(null);
-  const [edgePos, setEdgePos] = useState({ x: 0, y: 0, active: false });
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
+  const containerRef = useRef(null);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, isHovered: false });
+  const [edgePos, setEdgePos] = useState({ x: 0, y: 0 });
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
     const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-    setEdgePos({ x, y, active: true });
+
+    setEdgePos({ x, y });
 
     if (!prefersReducedMotion) {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      const rotX = -((y - centerY) / centerY) * 8.5;
-      const rotY = ((x - centerX) / centerX) * 8.5;
+      const rotX = -((y - centerY) / centerY) * 7.5;
+      const rotY = ((x - centerX) / centerX) * 7.5;
 
-      setRotateX(rotX);
-      setRotateY(rotY);
+      setTilt({ rotateX: rotX, rotateY: rotY, isHovered: true });
       setGlare({
         x: (x / rect.width) * 100,
         y: (y / rect.height) * 100,
-        opacity: 0.2,
+        opacity: 0.18,
       });
+    } else {
+      setTilt((prev) => ({ ...prev, isHovered: true }));
     }
   };
 
   const handleMouseLeave = () => {
-    setEdgePos((prev) => ({ ...prev, active: false }));
-    setRotateX(0);
-    setRotateY(0);
+    setTilt({ rotateX: 0, rotateY: 0, isHovered: false });
     setGlare((prev) => ({ ...prev, opacity: 0 }));
   };
 
   return (
-    <div style={{ perspective: 1100 }} className="relative w-full overflow-visible">
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: 1100 }}
+      className="relative w-full overflow-visible"
+    >
       <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
         animate={
           prefersReducedMotion
             ? undefined
-            : { rotateX, rotateY }
+            : { rotateX: tilt.rotateX, rotateY: tilt.rotateY }
         }
-        transition={{ type: 'spring', stiffness: 280, damping: 22, mass: 0.45 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20, mass: 0.45 }}
         style={{ transformStyle: 'preserve-3d' }}
         className={`relative rounded-none border border-[#2A2A2A] bg-[#141414] overflow-visible transition-shadow duration-300 ${
-          glare.opacity > 0
+          tilt.isHovered
             ? 'shadow-[0_20px_45px_-12px_rgba(0,0,0,0.85),0_0_25px_rgba(239,35,60,0.12)]'
             : 'shadow-none'
         } ${className}`}
       >
-        {/* Registration Crosshairs in 3D space */}
-        <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+        {/* Registration Crosshairs locked directly to card corners */}
+        <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
           <RegistrationCrosshair />
         </div>
-        <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+        <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
           <RegistrationCrosshair />
         </div>
-        <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+        <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
           <RegistrationCrosshair />
         </div>
-        <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30" style={{ transform: 'translateZ(20px)' }}>
+        <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30">
           <RegistrationCrosshair />
         </div>
 
@@ -3015,54 +3017,24 @@ function ContactSignalCard({ children, className = '' }) {
           className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-200"
           style={{
             opacity: glare.opacity,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(239, 35, 60, 0.22), rgba(255, 255, 255, 0.1) 25%, transparent 65%)`,
-            transform: 'translateZ(1px)',
+            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(239, 35, 60, 0.18), rgba(255, 255, 255, 0.08) 25%, transparent 65%)`,
           }}
         />
 
-        {/* Perimeter-only laser edge highlight */}
-        <svg
+        {/* 100% Synchronized Perimeter Laser Border Highlight (Pure CSS - No SVG clipping/offset) */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] z-10 overflow-visible"
-          style={{ transform: 'translateZ(2px)' }}
-        >
-          <defs>
-            <radialGradient
-              id="contactCardEdgeGlow"
-              cx={edgePos.x}
-              cy={edgePos.y}
-              r="190"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#EF233C" stopOpacity="1" />
-              <stop offset="45%" stopColor="#EF233C" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#EF233C" stopOpacity="0" />
-            </radialGradient>
-            <filter id="contactCardEdgeBlur" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <rect
-            x="0.75"
-            y="0.75"
-            width="calc(100% - 1.5px)"
-            height="calc(100% - 1.5px)"
-            fill="none"
-            stroke="url(#contactCardEdgeGlow)"
-            strokeWidth="1.5"
-            filter="url(#contactCardEdgeBlur)"
-            style={{
-              opacity: edgePos.active ? 1 : 0,
-              transition: 'opacity 0.25s ease',
-            }}
-          />
-        </svg>
+          className="pointer-events-none absolute -inset-[1px] rounded-none transition-opacity duration-200 z-10"
+          style={{
+            opacity: tilt.isHovered ? 1 : 0,
+            border: '1.5px solid transparent',
+            borderImage: `radial-gradient(220px circle at ${edgePos.x}px ${edgePos.y}px, #EF233C 0%, rgba(239, 35, 60, 0.5) 45%, transparent 75%) 1`,
+            filter: 'drop-shadow(0 0 3px rgba(239, 35, 60, 0.7))',
+          }}
+        />
 
-        <div className="relative z-10" style={{ transform: 'translateZ(14px)', transformStyle: 'preserve-3d' }}>
+        {/* Inner Content Layer */}
+        <div className="relative z-10">
           {children}
         </div>
       </motion.div>
@@ -3299,7 +3271,7 @@ function ContactSection({ palembangTime, onCursorChange }) {
                 </div>
 
                 {/* Monumental Full-Width Direct CTA (No Magnetic Follower) */}
-                <div className="pt-1" style={{ transform: 'translateZ(18px)' }}>
+                <div className="pt-1">
                   <a
                     href={emailChannel.href}
                     className="group relative w-full rounded-none inline-flex items-center justify-between gap-3 px-5 py-3.5 bg-[#EF233C] hover:bg-[#B91C1C] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors overflow-hidden cursor-pointer"
