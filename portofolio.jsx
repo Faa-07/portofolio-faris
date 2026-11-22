@@ -3027,6 +3027,50 @@ function getContactChannelIcon(label) {
   }
 }
 
+function LandoRollingText({
+  text,
+  className = '',
+  activeColor = 'text-[#EF233C]',
+}) {
+  const letters = text.split('');
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <span className={className}>{text}</span>;
+  }
+
+  return (
+    <span
+      className={`inline-flex items-center overflow-hidden select-none ${className}`}
+      aria-label={text}
+    >
+      {letters.map((char, i) => (
+        <span
+          key={i}
+          className="relative inline-block overflow-hidden h-[1.25em] leading-[1.25]"
+        >
+          {/* Top Line: Slides up on group hover */}
+          <span
+            className="inline-block transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full will-change-transform"
+            style={{ transitionDelay: `${i * 22}ms` }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+
+          {/* Bottom Duplicate Line: Slides into view on group hover */}
+          <span
+            aria-hidden="true"
+            className={`absolute left-0 top-0 inline-block ${activeColor} transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-full group-hover:translate-y-0 will-change-transform`}
+            style={{ transitionDelay: `${i * 22}ms` }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function ContactSection({ palembangTime, onCursorChange }) {
   const [copied, setCopied] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -3166,7 +3210,11 @@ function ContactSection({ palembangTime, onCursorChange }) {
                   >
                     <span className="flex items-center gap-2">
                       <Send className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      <span>Start a Project</span>
+                      <LandoRollingText
+                        text="START A PROJECT"
+                        className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em]"
+                        activeColor="text-[#FFFFFF]"
+                      />
                     </span>
                     <span className="relative w-4 h-4 overflow-hidden shrink-0">
                       <ArrowUpRight className="w-4 h-4 absolute inset-0 transition-all duration-300 ease-out group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:opacity-0" />
@@ -3327,9 +3375,11 @@ function ContactSection({ palembangTime, onCursorChange }) {
 
                         <div className="transition-transform duration-300 group-hover:translate-x-1.5 min-w-0">
                           <div className="flex items-center gap-2.5">
-                            <span className="text-lg sm:text-xl font-bold tracking-tight text-[#F1EEE8] group-hover:text-[#EF233C] transition-colors">
-                              {channel.label}
-                            </span>
+                            <LandoRollingText
+                              text={channel.label.toUpperCase()}
+                              className="text-lg sm:text-xl font-extrabold tracking-tight text-[#F1EEE8]"
+                              activeColor="text-[#EF233C]"
+                            />
                             <span className="hidden md:inline-block font-mono-tech text-[9px] tracking-[0.18em] uppercase px-2 py-0.5 border border-[#2A2A2A] bg-[#141414] text-[#8E8D8A] group-hover:border-[#EF233C]/50 group-hover:text-[#EF233C] transition-colors">
                               {channel.actionLabel}
                             </span>
