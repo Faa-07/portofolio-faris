@@ -632,7 +632,7 @@ function Navbar({ activeSection, palembangTime, theme, onToggleTheme }) {
           </div>
 
           {/* Desktop Editorial Navigation */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-9" aria-label="Primary Navigation">
+          <nav className="hidden md:flex items-center gap-8 lg:gap-9 md:translate-x-8 lg:translate-x-12" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.id;
               return (
