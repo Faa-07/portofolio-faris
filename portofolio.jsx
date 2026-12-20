@@ -29,12 +29,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Mail,
-  Send,
   Github,
   Linkedin,
   Instagram,
-  Clock,
-  MapPin,
 } from 'lucide-react';
 
 /**
@@ -2901,163 +2898,9 @@ function ExperienceSection({ onCursorChange }) {
 
 /**
  * ============================================================================
- * ROW 05 — CONTACT (KINETIC EDITORIAL STAGE + MAGNETIC CTA + SPRING DIRECTORY)
+ * ROW 05 — CONTACT (KINETIC EDITORIAL STAGE + SPRING DIRECTORY)
  * ============================================================================
  */
-
-function MagneticActionButton({
-  href,
-  onClick,
-  children,
-  className = '',
-  onMouseEnter,
-  onMouseLeave,
-}) {
-  const prefersReducedMotion = useReducedMotion();
-  const btnRef = useRef(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 280, damping: 20, mass: 0.35 });
-  const springY = useSpring(y, { stiffness: 280, damping: 20, mass: 0.35 });
-
-  const handleMouseMove = (e) => {
-    if (prefersReducedMotion || !btnRef.current) return;
-    const rect = btnRef.current.getBoundingClientRect();
-    const relX = e.clientX - (rect.left + rect.width / 2);
-    const relY = e.clientY - (rect.top + rect.height / 2);
-    x.set(relX * 0.18);
-    y.set(relY * 0.24);
-  };
-
-  const handleMouseLeave = (e) => {
-    x.set(0);
-    y.set(0);
-    onMouseLeave?.(e);
-  };
-
-  const Component = href ? motion.a : motion.button;
-
-  return (
-    <Component
-      ref={btnRef}
-      href={href}
-      type={href ? undefined : 'button'}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      style={prefersReducedMotion ? undefined : { x: springX, y: springY }}
-      whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-      className={className}
-    >
-      {children}
-    </Component>
-  );
-}
-
-function ContactSignalCard({ children, className = '' }) {
-  const prefersReducedMotion = useReducedMotion();
-  const containerRef = useRef(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, isHovered: false });
-  const [edgePos, setEdgePos] = useState({ x: 0, y: 0 });
-  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
-
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-    const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-
-    setEdgePos({ x, y });
-
-    if (!prefersReducedMotion) {
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotX = -((y - centerY) / centerY) * 7.5;
-      const rotY = ((x - centerX) / centerX) * 7.5;
-
-      setTilt({ rotateX: rotX, rotateY: rotY, isHovered: true });
-      setGlare({
-        x: (x / rect.width) * 100,
-        y: (y / rect.height) * 100,
-        opacity: 0.18,
-      });
-    } else {
-      setTilt((prev) => ({ ...prev, isHovered: true }));
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, isHovered: false });
-    setGlare((prev) => ({ ...prev, opacity: 0 }));
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ perspective: 1100 }}
-      className="relative w-full overflow-visible"
-    >
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { rotateX: tilt.rotateX, rotateY: tilt.rotateY }
-        }
-        transition={{ type: 'spring', stiffness: 260, damping: 20, mass: 0.45 }}
-        style={{ transformStyle: 'preserve-3d' }}
-        className={`relative rounded-none border border-[#2A2A2A] bg-[#141414] overflow-visible transition-shadow duration-300 ${
-          tilt.isHovered
-            ? 'shadow-[0_20px_45px_-12px_rgba(0,0,0,0.85),0_0_25px_rgba(239,35,60,0.12)]'
-            : 'shadow-none'
-        }`}
-      >
-        {/* Registration Crosshairs locked directly to card corners */}
-        <div className="absolute -top-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
-          <RegistrationCrosshair />
-        </div>
-        <div className="absolute -top-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
-          <RegistrationCrosshair />
-        </div>
-        <div className="absolute -bottom-2 -left-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
-          <RegistrationCrosshair />
-        </div>
-        <div className="absolute -bottom-2 -right-2 w-4 h-4 flex items-center justify-center pointer-events-none z-30 !m-0">
-          <RegistrationCrosshair />
-        </div>
-
-        {/* 3D Specular Light Glare Sheen */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-200 !m-0"
-          style={{
-            opacity: glare.opacity,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(239, 35, 60, 0.18), rgba(255, 255, 255, 0.08) 25%, transparent 65%)`,
-          }}
-        />
-
-        {/* 100% Synchronized Perimeter Laser Border Highlight (Pure CSS - Locked to exact card edges) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-[1px] rounded-none transition-opacity duration-200 z-10 !m-0"
-          style={{
-            opacity: tilt.isHovered ? 1 : 0,
-            border: '1.5px solid transparent',
-            borderImage: `radial-gradient(220px circle at ${edgePos.x}px ${edgePos.y}px, #EF233C 0%, rgba(239, 35, 60, 0.5) 45%, transparent 75%) 1`,
-            filter: 'drop-shadow(0 0 3px rgba(239, 35, 60, 0.7))',
-          }}
-        />
-
-        {/* Inner Content Layer (Receives padding & space-y without affecting perimeter elements) */}
-        <div className={`relative z-10 ${className}`}>
-          {children}
-        </div>
-      </motion.div>
-    </div>
-  );
-}
 
 function getContactChannelIcon(label) {
   switch (label.toLowerCase()) {
@@ -3118,12 +2961,10 @@ function LandoRollingText({
   );
 }
 
-function ContactSection({ palembangTime, onCursorChange }) {
+function ContactSection({ onCursorChange }) {
   const [copied, setCopied] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const emailChannel = CONTACT_CHANNELS.find((c) => c.copyable) || CONTACT_CHANNELS[0];
 
   const handleCopyEmail = (e, email) => {
     e.preventDefault();
@@ -3148,8 +2989,8 @@ function ContactSection({ palembangTime, onCursorChange }) {
       <div className="space-y-8 lg:space-y-10">
         {/* Main 12-Column Architectural Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* LEFT COLUMN (5 cols): Kinetic Headline + Live Signal Telemetry & Magnetic CTA */}
-          <div className="lg:col-span-5 flex flex-col justify-start gap-6 lg:gap-8">
+          {/* LEFT COLUMN (5 cols): Kinetic Headline */}
+          <div className="lg:col-span-5 flex flex-col justify-start">
             <div className="space-y-4">
               {/* Architectural Kicker & Editorial Kinetic Headline */}
               <motion.div
@@ -3182,151 +3023,6 @@ function ContactSection({ palembangTime, onCursorChange }) {
                 Terbuka untuk kolaborasi proyek web development, desain antarmuka UI/UX, peluang magang, maupun diskusi teknis. Pilih salah satu kanal di samping atau mulai percakapan langsung via email.
               </motion.p>
             </div>
-
-            {/* Live Signal Telemetry & Magnetic Action Card */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.6, delay: 0.14 }}
-            >
-              <ContactSignalCard className="p-5 sm:p-6 space-y-4">
-                {/* Status Header with Animated Circular Radar Beacon */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-[#2A2A2A] font-mono-tech text-[10px] tracking-[0.2em] uppercase">
-                  <div className="flex items-center gap-2.5 text-[#F1EEE8]">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EF233C] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EF233C]" />
-                    </span>
-                    <span className="font-semibold">{PROFILE_META.availability}</span>
-                  </div>
-
-                  {/* Animated Signal Pulse Bars */}
-                  <div className="flex items-end gap-0.5 h-3" aria-hidden="true">
-                    {[0, 1, 2].map((bar) => (
-                      <motion.span
-                        key={bar}
-                        animate={
-                          prefersReducedMotion
-                            ? undefined
-                            : { scaleY: [0.35, 1, 0.45, 0.85, 0.35] }
-                        }
-                        transition={{
-                          duration: 1.4,
-                          repeat: Infinity,
-                          delay: bar * 0.22,
-                          ease: 'easeInOut',
-                        }}
-                        style={{ originY: 1 }}
-                        className="w-[2.5px] h-full bg-[#EF233C]"
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Location & Live Local Time Telemetry */}
-                <div className="grid grid-cols-2 gap-4 font-mono-tech text-xs py-1">
-                  <div className="space-y-1">
-                    <span className="flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-[#8E8D8A]">
-                      <MapPin className="w-3 h-3 text-[#EF233C]" />
-                      BASE
-                    </span>
-                    <p className="text-[#F1EEE8] font-medium text-xs sm:text-sm">Palembang, ID</p>
-                  </div>
-                  <div className="space-y-1">
-                    <span className="flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-[#8E8D8A]">
-                      <Clock className="w-3 h-3 text-[#EF233C]" />
-                      LOCAL TIME
-                    </span>
-                    <p className="text-[#F1EEE8] font-medium text-xs sm:text-sm">{palembangTime || 'WIB // GMT+7'}</p>
-                  </div>
-                </div>
-
-                {/* Direct Transmission Address Box with Integrated Copy Action */}
-                <div className="p-2.5 sm:p-3 border border-[#2A2A2A] bg-[#101010] flex items-center justify-between gap-2.5 font-mono-tech text-xs">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Mail className="w-3.5 h-3.5 text-[#EF233C] shrink-0" />
-                    <span className="text-[#F1EEE8] truncate select-all text-[11px] sm:text-xs">
-                      {emailChannel.handle}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={(e) => handleCopyEmail(e, emailChannel.handle)}
-
-                    className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#2A2A2A] hover:border-[#EF233C] bg-[#141414] hover:bg-[#1D1D1D] text-[#8E8D8A] hover:text-[#EF233C] text-[10px] uppercase tracking-wider transition-colors"
-                    aria-label="Copy email address"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {copied ? (
-                        <motion.span
-                          key="copied-icon"
-                          initial={{ scale: 0.6, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0.6, opacity: 0 }}
-                          transition={{ duration: 0.16 }}
-                          className="inline-flex items-center gap-1 text-[#EF233C]"
-                        >
-                          <Check className="w-3 h-3" />
-                          <span>Copied</span>
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="copy-icon"
-                          initial={{ scale: 0.6, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0.6, opacity: 0 }}
-                          transition={{ duration: 0.16 }}
-                          className="inline-flex items-center gap-1"
-                        >
-                          <Copy className="w-3 h-3 text-[#EF233C]" />
-                          <span>Copy</span>
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </button>
-                </div>
-
-                {/* Monumental Full-Width Direct CTA (No Magnetic Follower) */}
-                <div className="pt-1">
-                  <a
-                    href={emailChannel.href}
-                    className="group relative w-full rounded-none inline-flex items-center justify-between gap-3 px-5 py-3.5 bg-[#EF233C] hover:bg-[#B91C1C] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors overflow-hidden cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      <LandoRollingText
-                        text="START A PROJECT"
-                        className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em]"
-                        activeColor="text-[#FFFFFF]"
-                      />
-                    </span>
-                    <span className="relative w-4 h-4 overflow-hidden shrink-0">
-                      <ArrowUpRight className="w-4 h-4 absolute inset-0 transition-all duration-300 ease-out group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:opacity-0" />
-                      <ArrowUpRight className="w-4 h-4 absolute inset-0 -translate-x-4 translate-y-4 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
-                    </span>
-                  </a>
-                </div>
-
-                {/* Floating Copy Feedback Banner */}
-                <AnimatePresence>
-                  {copied && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 4, height: 0 }}
-                      animate={{ opacity: 1, y: 0, height: 'auto' }}
-                      exit={{ opacity: 0, y: -4, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#EF233C]">
-                        <Check className="w-3.5 h-3.5 shrink-0" />
-                        <span>Email disalin ke clipboard</span>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </ContactSignalCard>
-            </motion.div>
           </div>
 
           {/* RIGHT COLUMN (7 cols): Interactive Spring-Gliding Channel Directory */}
@@ -4006,7 +3702,7 @@ export default function App() {
         <SkillsSection />
         <ProjectsSection onCursorChange={setCursorLabel} />
         <ExperienceSection onCursorChange={setCursorLabel} />
-        <ContactSection palembangTime={palembangTime} onCursorChange={setCursorLabel} />
+        <ContactSection onCursorChange={setCursorLabel} />
       </main>
 
       {/* Monumental Full-Bleed Editorial Footer */}
