@@ -2784,7 +2784,7 @@ function ExperienceModal({ experience, onClose }) {
             </div>
 
             {/* Sibal Bottom Telemetry Bar */}
-            <Floating3DElement depth={25} className="px-6 py-3.5 border-t border-[#1E2630] bg-[#07090C] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono-tech text-xs text-[#8E8D8A]">
+            <Floating3DElement depth={25} className="px-6 py-3.5 border-t border-[#1E2630] bg-transparent flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono-tech text-xs text-[#8E8D8A]">
               <div className="flex items-center gap-3">
                 <span className="inline-block w-2 h-2 bg-[#EF233C] shadow-[0_0_8px_#EF233C]" />
                 <span className="text-[#F1EEE8] tracking-wider uppercase font-semibold">STATUS: ONLINE</span>
@@ -3368,7 +3368,7 @@ function ProjectModal({ project, onClose }) {
             </div>
 
             {/* Sibal Bottom Telemetry Bar */}
-            <Floating3DElement depth={25} className="px-6 py-3.5 border-t border-[#1E2630] bg-[#07090C] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono-tech text-xs text-[#8E8D8A]">
+            <Floating3DElement depth={25} className="px-6 py-3.5 border-t border-[#1E2630] bg-transparent flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono-tech text-xs text-[#8E8D8A]">
               <div className="flex items-center gap-3">
                 <span className="inline-block w-2 h-2 bg-[#EF233C] shadow-[0_0_8px_#EF233C]" />
                 <span className="text-[#F1EEE8] tracking-wider uppercase font-semibold">STATUS: ONLINE</span>
