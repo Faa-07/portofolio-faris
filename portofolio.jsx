@@ -289,6 +289,14 @@ const CONTACT_CHANNELS = [
     actionLabel: 'Follow',
     copyable: false,
   },
+  {
+    index: '04',
+    label: 'LinkedIn',
+    handle: 'linkedin.com/in/muhammad-faris-arrachman-047831455',
+    href: 'https://www.linkedin.com/in/muhammad-faris-arrachman-047831455',
+    actionLabel: 'Connect',
+    copyable: false,
+  },
 ];
 
 /**
@@ -3335,7 +3343,9 @@ function ContactSection({ palembangTime, onCursorChange }) {
                   <span className="w-1.5 h-1.5 bg-[#EF233C]" />
                   <span>COMMUNICATION DIRECTORY</span>
                 </div>
-                <span className="text-[#8E8D8A]">03 ACTIVE CHANNELS</span>
+                <span className="text-[#8E8D8A]">
+                  {String(CONTACT_CHANNELS.length).padStart(2, '0')} ACTIVE CHANNELS
+                </span>
               </div>
 
               {/* Channels List with Spring Hover Glow */}
@@ -3421,7 +3431,7 @@ function ContactSection({ palembangTime, onCursorChange }) {
                               activeColor="text-[#EF233C]"
                             />
                           </div>
-                          <span className="block font-mono-tech text-xs text-[#8E8D8A] group-hover:text-[#F1EEE8] transition-colors truncate mt-0.5 max-w-[220px] sm:max-w-[280px]">
+                          <span className="block font-mono-tech text-xs text-[#8E8D8A] group-hover:text-[#F1EEE8] transition-colors truncate mt-0.5 max-w-[210px] sm:max-w-[380px]">
                             {channel.handle}
                           </span>
                         </div>
